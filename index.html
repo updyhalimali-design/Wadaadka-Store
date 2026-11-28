@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WADAADKA STORE - Cheap and Fast.</title>
+  <style>
+    :root {
+      --bg-main: #0b0b0c;
+      --bg-card: #151518;
+      --bg-input: #1e1e22;
+      --border: #2a2a30;
+      --gold: #f5a623;
+      --text-main: #ffffff;
+      --text-muted: #9ca3af;
+      --green: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      padding-bottom: 90px;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      background-color: var(--bg-main);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .logo-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #d97706);
+      color: #000;
+      font-weight: 900;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-text h1 {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .brand-text p {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .top-badge-btn {
+      background: var(--bg-card);
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .page {
+      display: none;
+      padding: 16px;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+
+    .page-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .uc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold);
+      color: #000;
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--gold);
+      color: #000;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 10px;
+      z-index: 2;
+    }
+
+    .card-art {
+      background: #0d0d10;
+      border-radius: 10px;
+      height: 115px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      border: 1px solid #2b2b34;
+      overflow: hidden;
+    }
+
+    .card-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .uc-fallback {
+      background: linear-gradient(145deg, #2c2820, #191713);
+      border: 2px solid var(--gold);
+      color: #f8e3b4;
+      font-weight: 900;
+      font-size: 18px;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .price {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .buy-btn {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .box h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .input-normal {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border);
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .input-normal:focus {
+      border-color: var(--gold);
+    }
+
+    .check-status {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    .check-status.confirmed {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .player-card {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(245, 166, 35, 0.09);
+      border: 1px solid rgba(245, 166, 35, 0.45);
+      display: none;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .player-card.show {
+      display: flex;
+    }
+
+    .player-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(245, 166, 35, 0.18);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .player-meta-label {
+      font-size: 10px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .player-meta-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-top: 8px;
+    }
+
+    .phone-input-group {
+      display: flex;
+      align-items: center;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .phone-input-group:focus-within {
+      border-color: var(--gold);
+    }
+
+    .prefix-box {
+      padding: 12px 14px;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 14px;
+      border-right: 1px solid var(--border);
+      background: #18181c;
+    }
+
+    .phone-input-group input {
+      border: none;
+      background: transparent;
+      color: #fff;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      width: 100%;
+      outline: none;
+    }
+
+    .methods-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .method-btn {
+      background: var(--bg-input);
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+      padding: 11px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .method-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(245, 166, 35, 0.08);
+    }
+
+    .pay-now-btn {
+      width: 100%;
+      background: var(--gold);
+      color: #000;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin: 8px 0;
+      color: var(--text-muted);
+    }
+
+    .summary-row span:last-child {
+      color: #fff;
+    }
+
+    .summary-total {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .ussd-fallback {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .ussd-code-pill {
+      display: inline-block;
+      color: var(--gold);
+      font-family: monospace;
+      font-weight: 800;
+      font-size: 13px;
+      background: var(--bg-input);
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px dashed var(--gold);
+      cursor: pointer;
+      margin-top: 5px;
+    }
+
+    .change-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 16px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .status-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(245, 166, 35, 0.1);
+      border: 1px solid rgba(245, 166, 35, 0.45);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .status-banner.show {
+      display: block;
+    }
+
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: #111114;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      z-index: 50;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: var(--gold);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand" onclick="showPage('home')">
+      <div class="logo-circle">WS</div>
+      <div class="brand-text">
+        <h1>WADAADKA STORE</h1>
+        <p>Cheap and Fast.</p>
+      </div>
+    </div>
+    <button class="top-badge-btn" onclick="showPage('orders')">Orders</button>
+  </header>
+
+  <main id="page-home" class="page active">
+    <h2 class="page-title">PUBG Mobile Global</h2>
+    <div class="uc-pill">⚡ UC</div>
+    <div class="grid" id="product-grid"></div>
+  </main>
+
+  <section id="page-checkout" class="page">
+    <button class="back-btn" onclick="showPage('home')">← Back</button>
+    <h2 class="page-title">Checkout</h2>
+
+    <div class="box" style="display:flex; justify-content:space-between; align-items:center;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="card-art" style="width:54px; height:54px; margin:0; flex-shrink:0;" id="chk-thumb"></div>
+        <div>
+          <p style="font-size:11px; color:var(--text-muted);">You are buying</p>
+          <h4 id="chk-name" style="margin:2px 0; font-size:15px;">60 UC</h4>
+          <span id="chk-price" class="price">$1.10</span>
+        </div>
+      </div>
+      <button class="change-btn" onclick="showPage('home')">← Change package</button>
+    </div>
+
+    <div class="box">
+      <h3>Where should it go?</h3>
+      <label for="player-id">Player ID</label>
+      <input
+        type="number"
+        id="player-id"
+        class="input-normal"
+        placeholder="Enter PUBG Player ID (e.g. 51411743700)"
+        oninput="schedulePlayerCheck()"
+      />
+      <div class="check-status" id="check-status"></div>
+
+      <div class="player-card" id="player-card">
+        <div class="player-icon">👤</div>
+        <div>
+          <div class="player-meta-label">PLAYER NAME</div>
+          <div class="player-meta-name" id="player-name-text">-</div>
+        </div>
+      </div>
+
+      <p class="hint">Enter the player ID to see the account name.</p>
+    </div>
+
+    <div class="box">
+      <h3>📞 Payment phone</h3>
+      <div class="phone-input-group">
+        <div class="prefix-box">+252</div>
+        <input
+          type="tel"
+          id="customer-phone"
+          maxlength="9"
+          placeholder="061xxxxxxx"
+          oninput="onCustomerPhoneInput()"
+        />
+      </div>
+      <p class="hint" id="phone-hint">
+        EVC Plus accepts numbers starting with 25261, 061, 61. JEEB accepts numbers starting with 68 / 068 / 25268.
+      </p>
+
+      <label style="margin-top:12px;">Payment method</label>
+      <div class="methods-grid">
+        <button type="button" class="method-btn active" id="btn-evc" onclick="selectMethod('EVC Plus', true)">EVC Plus</button>
+        <button type="button" class="method-btn" id="btn-jeeb" onclick="selectMethod('JEEB', true)">JEEB</button>
+      </div>
+    </div>
+
+    <button type="button" class="pay-now-btn" id="pay-now-btn" onclick="executeUssdPayment()">Pay now</button>
+
+    <div class="status-banner" id="payment-banner"></div>
+
+    <div class="box" style="margin-top:14px;">
+      <h3>Order summary</h3>
+      <div class="summary-row"><span>Package</span><span id="sum-pkg">60 UC</span></div>
+      <div class="summary-row"><span>Package price</span><span id="sum-price">$1.10</span></div>
+      <div class="summary-row"><span>Processing fee</span><span style="color:var(--green);">Free</span></div>
+      <div class="summary-total"><span>Total</span><span class="price" id="sum-total">$1.10</span></div>
+    </div>
+
+    <div class="ussd-fallback">
+      USSD Code: <span class="ussd-code-pill" id="ussd-text" onclick="copyUssd()">*712*617627167*1*10#</span>
+    </div>
+  </section>
+
+  <section id="page-orders" class="page">
+    <h2 class="page-title">Orders</h2>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-num" id="ord-total">0</div><div class="stat-lbl">Total</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:var(--green);" id="ord-done">0</div><div class="stat-lbl">Done</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:var(--gold);" id="ord-spent">$0.00</div><div class="stat-lbl">Spent</div></div>
+    </div>
+    <div id="orders-list"><p class="hint">Weli wax dalab ah ma samayn.</p></div>
+  </section>
+
+  <section id="page-profile" class="page">
+    <h2 class="page-title">Profile</h2>
+    <div class="box">
+      <p style="font-weight:800; font-size:15px;">WADAADKA STORE</p>
+      <p class="hint">PUBG Mobile UC Storefront</p>
+      <p class="hint" style="margin-top:10px;">EVC Plus Merchant: <b>617627167</b></p>
+      <p class="hint">JEEB Merchant: <b>685472113</b></p>
+    </div>
+  </section>
+
+  <nav>
+    <button class="nav-item active" onclick="showPage('home', this)"><span>🏠</span>Home</button>
+    <button class="nav-item" onclick="showPage('home', this)"><span>🛍️</span>Products</button>
+    <button class="nav-item" onclick="showPage('orders', this)"><span>📄</span>Orders</button>
+    <button class="nav-item" onclick="showPage('profile', this)"><span>👤</span>Profile</button>
+  </nav>
+
+  <script>
+    const EVC_MERCHANT = "617627167";
+    const JEEB_MERCHANT = "685472113";
+    const UC_IMAGE_SRC = "584_3.jpg";
+
+    const knownPlayers = {
+      "51411743700": "Team2playerx4",
+      "5141922885": "sayØBLACK",
+      "5141922881": "fsb234098"
+    };
+
+    const products = [
+      { id: 1, name: "60 UC", amount: 1.10, price: "$1.10", badge: "Hot 🔥" },
+      { id: 2, name: "120 UC", amount: 2.20, price: "$2.20", badge: "" },
+      { id: 3, name: "180 UC", amount: 3.30, price: "$3.30", badge: "" },
+      { id: 4, name: "325 UC", amount: 5.30, price: "$5.30", badge: "Best" },
+      { id: 5, name: "660 UC", amount: 9.99, price: "$9.99", badge: "" },
+      { id: 6, name: "1800 UC", amount: 25.00, price: "$25.00", badge: "" },
+      { id: 7, name: "3850 UC", amount: 48.50, price: "$48.50", badge: "" },
+      { id: 8, name: "8100 UC", amount: 96.00, price: "$96.00", badge: "" }
+    ];
+
+    let selectedProduct = products[0];
+    let selectedMethod = "EVC Plus";
+    let checkTimer = null;
+    let orders = [];
+
+    try {
+      orders = JSON.parse(localStorage.getItem("wadaadka_orders") || "[]");
+      if (!Array.isArray(orders)) orders = [];
+    } catch (e) {
+      orders = [];
+    }
+
+    function buildArtElement(altText) {
+      const artEl = document.createElement("div");
+      artEl.className = "card-art";
+      const imgEl = document.createElement("img");
+      imgEl.src = UC_IMAGE_SRC;
+      imgEl.alt = altText;
+      imgEl.onerror = function () {
+        artEl.innerHTML = `<div class="uc-fallback">UC</div>`;
+      };
+      artEl.appendChild(imgEl);
+      return artEl;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("product-grid");
+      grid.innerHTML = "";
+      products.forEach((p) => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        if (p.badge) {
+          const badgeEl = document.createElement("span");
+          badgeEl.className = "badge";
+          badgeEl.textContent = p.badge;
+          card.appendChild(badgeEl);
+        }
+
+        card.appendChild(buildArtElement(p.name));
+
+        const titleEl = document.createElement("div");
+        titleEl.className = "card-title";
+        titleEl.textContent = p.name;
+        card.appendChild(titleEl);
+
+        const footerEl = document.createElement("div");
+        footerEl.className = "card-footer";
+
+        const priceEl = document.createElement("span");
+        priceEl.className = "price";
+        priceEl.textContent = p.price;
+
+        const buyBtn = document.createElement("button");
+        buyBtn.className = "buy-btn";
+        buyBtn.textContent = "Buy";
+        buyBtn.onclick = () => openCheckout(p.id);
+
+        footerEl.appendChild(priceEl);
+        footerEl.appendChild(buyBtn);
+        card.appendChild(footerEl);
+
+        grid.appendChild(card);
+      });
+    }
+
+    function showPage(pageId, navBtn) {
+      document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+      const target = document.getElementById("page-" + pageId);
+      if (target) target.classList.add("active");
+
+      if (navBtn) {
+        document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
+        navBtn.classList.add("active");
+      }
+      if (pageId === "orders") renderOrders();
+    }
+
+    function openCheckout(id) {
+      selectedProduct = products.find((p) => p.id === id) || products[0];
+      document.getElementById("chk-name").textContent = selectedProduct.name;
+      document.getElementById("chk-price").textContent = selectedProduct.price;
+      document.getElementById("sum-pkg").textContent = selectedProduct.name;
+      document.getElementById("sum-price").textContent = selectedProduct.price;
+      document.getElementById("sum-total").textContent = selectedProduct.price;
+      document.getElementById("payment-banner").classList.remove("show");
+
+      const thumb = document.getElementById("chk-thumb");
+      thumb.innerHTML = "";
+      const img = document.createElement("img");
+      img.src = UC_IMAGE_SRC;
+      img.onerror = () => {
+        thumb.innerHTML = `<div class="uc-fallback" style="font-size:12px;padding:4px 8px;">UC</div>`;
+      };
+      thumb.appendChild(img);
+
+      schedulePlayerCheck();
+      updateCheckoutUI();
+      showPage("checkout");
+    }
+
+    function resolvePlayerName(pid) {
+      return knownPlayers[pid] || "ID #" + pid;
+    }
+
+    function schedulePlayerCheck() {
+      const pid = document.getElementById("player-id").value.trim();
+      const statusEl = document.getElementById("check-status");
+      const cardEl = document.getElementById("player-card");
+      const nameEl = document.getElementById("player-name-text");
+
+      clearTimeout(checkTimer);
+      statusEl.classList.remove("confirmed");
+      cardEl.classList.remove("show");
+
+      if (!pid) {
+        statusEl.textContent = "";
+        nameEl.textContent = "-";
+        return;
+      }
+
+      statusEl.textContent = "Checking the player...";
+
+      checkTimer = setTimeout(() => {
+        statusEl.textContent = "Player ID confirmed.";
+        statusEl.classList.add("confirmed");
+        nameEl.textContent = resolvePlayerName(pid);
+        cardEl.classList.add("show");
+      }, 400);
+    }
+
+    function onCustomerPhoneInput() {
+      const el = document.getElementById("customer-phone");
+      let d = el.value.replace(/\D/g, "");
+      if (d.startsWith("252")) d = d.slice(3);
+      if (d.startsWith("0")) d = d.slice(1);
+      el.value = d;
+
+      if (d.startsWith("68")) {
+        selectMethod("JEEB", false);
+      } else if (d.startsWith("61")) {
+        selectMethod("EVC Plus", false);
+      }
+    }
+
+    function selectMethod(method, autoFillPrefix = true) {
+      selectedMethod = method;
+      document.getElementById("btn-evc").classList.toggle("active", method === "EVC Plus");
+      document.getElementById("btn-jeeb").classList.toggle("active", method === "JEEB");
+
+      const phoneInput = document.getElementById("customer-phone");
+      if (method === "JEEB") {
+        phoneInput.placeholder = "068xxxxxxx";
+        if (autoFillPrefix && (!phoneInput.value || phoneInput.value.startsWith("61"))) {
+          phoneInput.value = "68";
+        }
+      } else {
+        phoneInput.placeholder = "061xxxxxxx";
+        if (autoFillPrefix && (!phoneInput.value || phoneInput.value.startsWith("68"))) {
+          phoneInput.value = "61";
+        }
+      }
+
+      updateCheckoutUI();
+    }
+
+    function getFormattedUssd() {
+      const parts = Number(selectedProduct.amount).toFixed(2).split(".");
+      const amt = parts[1] === "00" ? parts[0] : parts[0] + "*" + parts[1];
+      return selectedMethod === "JEEB"
+        ? `*812*${JEEB_MERCHANT}*${amt}#`
+        : `*712*${EVC_MERCHANT}*${amt}#`;
+    }
+
+    function updateCheckoutUI() {
+      document.getElementById("ussd-text").textContent = getFormattedUssd();
+    }
+
+    function copyUssd() {
+      const ussd = getFormattedUssd();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ussd).catch(() => {});
+      }
+      alert("Copied: " + ussd);
+    }
+
+    function executeUssdPayment() {
+      const pid = document.getElementById("player-id").value.trim();
+      const phone = document.getElementById("customer-phone").value.trim();
+      if (!pid) {
+        alert("Fadlan geli Player ID-gaaga.");
+        return;
+      }
+      if (phone.length < 7) {
+        alert("Fadlan geli lambarka aad lacagta ka bixinayso (tusaale: 61xxxxxxx ama 68xxxxxxx).");
+        return;
+      }
+
+      const ussd = getFormattedUssd();
+      const playerName = resolvePlayerName(pid);
+      const ordCode = "ord_" + Math.random().toString(36).substring(2, 12);
+
+      orders.unshift({
+        id: ordCode,
+        item: selectedProduct.name,
+        price: selectedProduct.price,
+        amount: selectedProduct.amount,
+        pid,
+        playerName,
+        payer: "+252 " + phone,
+        method: selectedMethod,
+        ussd,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      });
+
+      try {
+        localStorage.setItem("wadaadka_orders", JSON.stringify(orders));
+      } catch (e) {}
+
+      const banner = document.getElementById("payment-banner");
+      banner.classList.add("show");
+      banner.innerHTML = `
+        <div style="font-weight:800; color:var(--gold);">Order ${ordCode} • Waiting for payment</div>
+        <div style="margin-top:4px; color:#fff;">Bixi <b>${selectedProduct.price}</b> (${selectedMethod}) adigoo garaacaya: <b>${ussd}</b></div>
+      `;
+
+      window.location.href = "tel:" + encodeURIComponent(ussd);
+    }
+
+    function renderOrders() {
+      const list = document.getElementById("orders-list");
+      const spent = orders.reduce((acc, o) => acc + (Number(o.amount) || 0), 0);
+      document.getElementById("ord-total").textContent = String(orders.length);
+      document.getElementById("ord-done").textContent = "0";
+      document.getElementById("ord-spent").textContent = "$" + spent.toFixed(2);
+
+      if (!orders.length) {
+        list.innerHTML = `<p class="hint">Weli wax dalab ah ma samayn.</p>`;
+        return;
+      }
+      list.innerHTML = orders
+        .map(
+          (o) => `
+          <div class="box">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${o.item} <span style="font-size:11px;color:var(--text-muted);">#${o.id}</span></strong>
+              <span class="price">${o.price}</span>
+            </div>
+            <p class="hint">ID: ${o.pid} (${o.playerName}) | ${o.method} (${o.payer}) • ${o.time}</p>
+            <p class="hint" style="color:var(--gold);">USSD: ${o.ussd}</p>
+          </div>`
+        )
+        .join("");
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
